@@ -1,0 +1,80 @@
+<div class="container">
+
+<h1 class="page-title">
+
+My Orders
+
+</h1>
+
+<div
+class="order-card"
+*ngFor="let order of orders">
+
+<div class="order-header">
+
+<div class="order-id">
+
+Order #{{order.id}}
+
+</div>
+
+<div class="status">
+
+{{order.status}}
+
+</div>
+
+</div>
+
+<p class="order-date">
+
+Placed On:
+{{order.date}}
+
+</p>
+
+<div
+class="product-row"
+*ngFor="let item of order.items">
+
+<img
+[src]="item.product.imageUrl">
+
+<div class="product-info">
+
+<h3>
+
+{{item.product.name}}
+
+</h3>
+
+<p>
+
+{{item.product.description}}
+
+</p>
+
+<p class="qty">
+
+Quantity:
+{{item.quantity}}
+
+</p>
+
+</div>
+
+</div>
+
+<div class="total-box">
+
+<div class="total">
+
+Total: ₹{{order.total}}
+
+</div>
+
+</div>
+
+</div>
+
+</div>

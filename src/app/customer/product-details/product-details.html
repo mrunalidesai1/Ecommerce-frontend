@@ -1,0 +1,61 @@
+<div class="container">
+
+  <div
+    class="details-card"
+    *ngIf="product">
+
+    <div class="image-section">
+
+      <img
+        [src]="product.imageUrl"
+        alt="product image">
+
+    </div>
+
+    <div class="content-section">
+
+      <h1>
+        {{ product.name }}
+      </h1>
+
+      <p class="description">
+        {{ product.description }}
+      </p>
+
+      <p class="category">
+        Category: {{ product.category }}
+      </p>
+
+      <p class="stock">
+        Stock: {{ product.stock }}
+      </p>
+
+      <h2 class="price">
+        ₹{{ product.price }}
+      </h2>
+
+      <div class="button-group">
+
+        <button
+          class="cart-btn"
+          (click)="addToCart()">
+
+          Add To Cart
+
+        </button>
+
+        <button
+          class="back-btn"
+          routerLink="/products">
+
+          Back
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

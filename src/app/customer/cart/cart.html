@@ -1,0 +1,46 @@
+<div class="container">
+
+  <h1>My Cart</h1>
+
+  <div
+    class="cart-card"
+    *ngFor="let item of cartItems">
+
+    <img
+      [src]="item.imageUrl"
+      alt="Product Image">
+
+    <div class="details">
+
+      <h2>{{ item.name }}</h2>
+
+      <p>{{ item.description }}</p>
+
+      <h3>₹{{ item.price }}</h3>
+
+      <button
+        class="btn btn-danger"
+        (click)="remove(item.id)">
+        Remove
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="total-box">
+
+    <h2>
+      Grand Total:
+      ₹{{ total }}
+    </h2>
+
+    <button
+      class="checkout-btn"
+      routerLink="/payment">
+      Proceed To Checkout
+    </button>
+
+  </div>
+
+</div>

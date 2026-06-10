@@ -1,0 +1,83 @@
+<div class="container">
+
+<div class="payment-card">
+
+<h1>
+
+Checkout Payment
+
+</h1>
+
+<h2>
+
+Total Amount:
+
+₹{{total}}
+
+</h2>
+
+<label>
+
+Choose Payment Method
+
+</label>
+
+<select
+[(ngModel)]="paymentMethod">
+
+<option value="">
+
+Select
+
+</option>
+
+<option value="UPI">
+
+UPI
+
+</option>
+
+<option value="CARD">
+
+Card
+
+</option>
+
+<option value="COD">
+
+Cash On Delivery
+
+</option>
+
+</select>
+
+<button
+(click)="pay()">
+
+Pay ₹{{total}}
+
+</button>
+
+<div
+class="success"
+*ngIf="paymentStatus==='SUCCESS'">
+
+Payment Successful
+
+Order Confirmed
+
+</div>
+
+<div
+class="failed"
+*ngIf="paymentStatus==='FAILED'">
+
+Payment Failed
+
+Retry Again
+
+</div>
+
+</div>
+
+</div>
